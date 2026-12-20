@@ -122,51 +122,55 @@ async def send_reply(message: Message, text: str, **kwargs) -> None:
 
 # ---------- Handlers ----------
 
+
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
     if user is None or update.message is None:
         return
+
     key = make_key(update.effective_chat.id, user.id)
+
     async with store.lock(key):
         conv = store.get(key)
         remember_name(conv, update)
         await asyncio.to_thread(store.save)
-    # Telegram displays this as its larger animated reaction where supported.
-    
-try:
-    await asyncio.sleep(random.uniform(1, 6))
 
-    random_emoji = random.choice([
-        "🍑",
-        "❤️",
-        "🫦",
-        "👀",
-        "👾",
-        "🍌",
-        "😽",
-        "🌚",
-        "🌝",
-        "💅",
-        "👅",
-        "😽",
-        "💋",
-        "💦",
-        "🥰",
-    ])
+    # Random animated reaction
+    try:
+        await asyncio.sleep(random.uniform(1, 6))
 
-    await context.bot.set_message_reaction(
-        chat_id=update.effective_chat.id,
-        message_id=update.message.message_id,
-        reaction=[
-            ReactionTypeEmoji(emoji=random_emoji)
-        ],
-        is_big=True,
-    )
+        random_emoji = random.choice([
+            "🍑",
+            "❤️",
+            "🫦",
+            "👀",
+            "👾",
+            "🍌",
+            "😽",
+            "🌚",
+            "🌝",
+            "💅",
+            "👅",
+            "💋",
+            "💦",
+            "🥰",
+        ])
 
-except Exception as exc:
-    log.info(
-        "Start reaction unavailable: %s",
-        type(exc).__name__
+        await context.bot.set_message_reaction(
+            chat_id=update.effective_chat.id,
+            message_id=update.message.message_id,
+            reaction=[
+                ReactionTypeEmoji(emoji=random_emoji)
+            ],
+            is_big=True,
+        )
+
+    except Exception as exc:
+        log.info(
+            "Start reaction unavailable: %s",
+            type(exc).__name__
+        )
+type(exc).__name__
     )
 
     try:
