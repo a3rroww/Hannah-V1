@@ -132,15 +132,43 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         remember_name(conv, update)
         await asyncio.to_thread(store.save)
     # Telegram displays this as its larger animated reaction where supported.
-    try:
-        await context.bot.set_message_reaction(
-            chat_id=update.effective_chat.id,
-            message_id=update.message.message_id,
-            reaction=[ReactionTypeEmoji(emoji="❤️")],
-            is_big=True,
-        )
-    except Exception as exc:
-        log.info("Start reaction unavailable: %s", type(exc).__name__)
+    
+try:
+    await asyncio.sleep(random.uniform(1, 6))
+
+    random_emoji = random.choice([
+        "🍑",
+        "❤️",
+        "🫦",
+        "👀",
+        "👾",
+        "🍌",
+        "😽",
+        "🌚",
+        "🌝",
+        "💅",
+        "👅",
+        "😽",
+        "💋",
+        "💦",
+        "🥰",
+    ])
+
+    await context.bot.set_message_reaction(
+        chat_id=update.effective_chat.id,
+        message_id=update.message.message_id,
+        reaction=[
+            ReactionTypeEmoji(emoji=random_emoji)
+        ],
+        is_big=True,
+    )
+
+except Exception as exc:
+    log.info(
+        "Start reaction unavailable: %s",
+        type(exc).__name__
+    )
+
     try:
         with WELCOME_VIDEO_PATH.open("rb") as video:
             await update.message.reply_animation(
