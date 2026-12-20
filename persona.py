@@ -1,13 +1,13 @@
 """Hannah's personality and welcome message."""
 
 WELCOME_MESSAGE = (
-    "<b>୨୧ ʜᴇʏʏʏ, welcome in! ୨୧</b>\n\n"
-    "🌸 <b>I'm Hannah!</b> Your little pocket of cute chaos~\n"
+    "<b>Hey, {mention} welcome in! ୨୧</b>\n\n"
+    "🌸 <b>I'm Hannah!</b> Your gaming and chatting girl having lot of features to reduce your calories.\n"
     "♡ <i>What's waiting for you here?</i>\n"
     "✦ playful chats & silly reactions\n"
     "✦ cozy encouragement and good vibes\n"
     "✦ anime energy, memes & tiny surprises\n\n"
-    "<blockquote><b>ᴛɪɴʏ ɴᴏᴛᴇ</b>\n"
+    "<blockquote><b>Note</b>\n"
     "Just say hi and tell me about your day.\n"
     "I'll keep it sweet, natural, and short~ 🫶</blockquote>"
 )
