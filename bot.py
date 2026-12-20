@@ -367,7 +367,7 @@ async def set_command_menu(app: Application) -> None:
     )
     for scope in scopes:
         await app.bot.delete_my_commands(scope=scope)
-    await app.bot.set_my_commands([BotCommand("start", "ꜱᴛᴀʀᴛ ᴄʜᴀᴛ 💕")])
+    await app.bot.set_my_commands([BotCommand("start", "Basic introduction")])
     log.info("Command menu reset to /start only")
 
 
